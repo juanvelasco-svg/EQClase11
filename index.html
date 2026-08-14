@@ -1,0 +1,1711 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Elementos de Química | Clase 11: Ácidos y Bases</title>
+    <style>
+        /* ===== VARIABLES Y RESET (igual al original) ===== */
+        :root {
+            --eq-gold: #E8B800;
+            --eq-dark: #0B2A3A;
+            --eq-blue: #1A4A5A;
+            --eq-light: #2A6A7A;
+            --accent: #E94560;
+            --text: #1e3c4a;
+            --white: #ffffff;
+            --sand: #f4e9c1;
+            --shadow: rgba(0, 0, 0, 0.15);
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #e8f0f2 0%, #c8d8dc 100%);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            background: linear-gradient(135deg, var(--eq-dark) 0%, var(--eq-light) 100%);
+            color: var(--white);
+            padding: 2rem 1.5rem;
+            text-align: center;
+            box-shadow: 0 6px 20px var(--shadow);
+            border-bottom: 5px solid var(--eq-gold);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-bottom: 0.5rem;
+        }
+        .logo-EQ {
+            width: 120px;
+            height: auto;
+            background: var(--white);
+            border-radius: 50%;
+            padding: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.2rem;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+            color: var(--eq-gold);
+        }
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        /* ===== NAV ===== */
+        .nav-container {
+            background: var(--eq-dark);
+            padding: 0.8rem 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px var(--shadow);
+        }
+        .nav-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .nav-btn {
+            background: var(--white);
+            color: var(--eq-dark);
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+            font-size: 0.95rem;
+        }
+        .nav-btn:hover,
+        .nav-btn.active {
+            background: var(--eq-gold);
+            color: var(--eq-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+        }
+
+        /* ===== CONTENEDOR ===== */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 24px var(--shadow);
+            border-left: 6px solid var(--eq-gold);
+            transition: transform 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-4px);
+        }
+
+        h2 {
+            color: var(--eq-blue);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 3px solid var(--eq-gold);
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 2rem;
+        }
+        h3 {
+            color: var(--eq-light);
+            margin: 1.5rem 0 1rem;
+            font-size: 1.5rem;
+        }
+
+        /* ===== CAJAS DE INFORMACIÓN ===== */
+        .info-box {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            border-left: 5px solid #2196f3;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 12px 12px 0;
+        }
+        .tip-box {
+            background: linear-gradient(135deg, #fff3cd 0%, #ffe69c 100%);
+            border-left: 5px solid #ffc107;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 12px 12px 0;
+        }
+        .bio-box {
+            background: linear-gradient(135deg, #d1ecf1 0%, #a8dadc 100%);
+            border-left: 5px solid #17a2b8;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 12px 12px 0;
+        }
+        .pharma-box {
+            background: linear-gradient(135deg, #f8d7da 0%, #f1aeb5 100%);
+            border-left: 5px solid #dc3545;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 12px 12px 0;
+        }
+        .problem-box {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            border-left: 5px solid #28a745;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 12px 12px 0;
+        }
+
+        /* ===== TABLAS ===== */
+        .table-responsive {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            margin: 1.5rem 0;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px var(--shadow);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--white);
+            min-width: 500px;
+        }
+        th {
+            background: linear-gradient(135deg, var(--eq-blue), var(--eq-light));
+            color: var(--white);
+            padding: 1rem 1.2rem;
+            text-align: left;
+            font-weight: 600;
+        }
+        td {
+            padding: 0.9rem 1.2rem;
+            border-bottom: 1px solid #eee;
+        }
+        tr:hover td {
+            background: #f8fff0;
+        }
+
+        /* ===== PESTAÑAS INTERNAS ===== */
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+        .tab {
+            background: var(--sand);
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        .tab.active {
+            background: var(--eq-gold);
+            color: var(--eq-dark);
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        /* ===== CALCULADORAS ===== */
+        .calculator {
+            background: linear-gradient(135deg, #fff9f5 0%, #fff0e8 100%);
+            border: 3px solid var(--eq-gold);
+            border-radius: 16px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+        .calc-title {
+            color: var(--eq-blue);
+            font-size: 1.6rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        .calc-input-group {
+            margin: 1rem 0;
+        }
+        .calc-input-group label {
+            display: block;
+            margin-bottom: 0.4rem;
+            font-weight: 600;
+        }
+        .calc-input-group input,
+        .calc-input-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid var(--sand);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        .calc-input-group input:focus,
+        .calc-input-group select:focus {
+            outline: none;
+            border-color: var(--eq-gold);
+        }
+        .calc-button {
+            background: var(--eq-blue);
+            color: var(--white);
+            border: none;
+            padding: 0.9rem 2rem;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px var(--shadow);
+        }
+        .calc-button:hover {
+            background: var(--eq-gold);
+            color: var(--eq-dark);
+            transform: translateY(-2px);
+        }
+        .calc-result {
+            background: var(--white);
+            border-left: 5px solid var(--accent);
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            display: none;
+        }
+        .calc-result.show {
+            display: block;
+            animation: slideIn 0.5s ease;
+        }
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* ===== FLASHCARDS ===== */
+        .fc-stats {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin: 1rem 0;
+        }
+        .fc-stat {
+            padding: 0.6rem 1.2rem;
+            border-radius: 20px;
+            font-weight: 700;
+            color: #fff;
+            font-size: 0.95rem;
+        }
+        .fc-stat.good {
+            background: #28a745;
+        }
+        .fc-stat.bad {
+            background: #dc3545;
+        }
+        .fc-stat.pending {
+            background: #6c757d;
+        }
+        .fc-stat.total {
+            background: var(--eq-light);
+        }
+        .fc-progress {
+            height: 10px;
+            background: #e0e0e0;
+            border-radius: 5px;
+            overflow: hidden;
+            max-width: 720px;
+            margin: 0 auto 1.5rem;
+        }
+        .fc-progress-bar {
+            height: 100%;
+            width: 0;
+            background: linear-gradient(90deg, var(--eq-gold), var(--accent));
+            transition: width 0.4s;
+        }
+        .flashcard-scene {
+            perspective: 1400px;
+            max-width: 720px;
+            height: 320px;
+            margin: 0 auto 1.5rem;
+        }
+        .flashcard {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            transition: transform 0.6s;
+            cursor: pointer;
+        }
+        .flashcard.flipped {
+            transform: rotateY(180deg);
+        }
+        .fc-face {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 16px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            overflow: auto;
+            box-shadow: 0 8px 24px var(--shadow);
+            font-size: 1.15rem;
+        }
+        .fc-front {
+            background: linear-gradient(135deg, var(--eq-blue), var(--eq-light));
+            color: #fff;
+            border: 3px solid var(--eq-gold);
+        }
+        .fc-back {
+            background: linear-gradient(135deg, #fff9e6, var(--sand));
+            color: var(--text);
+            border: 3px solid var(--eq-gold);
+            transform: rotateY(180deg);
+        }
+        .fc-label {
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            font-weight: 800;
+            opacity: 0.8;
+            margin-bottom: 1rem;
+        }
+        .fc-hint {
+            margin-top: 1rem;
+            font-size: 0.85rem;
+            opacity: 0.7;
+            font-style: italic;
+        }
+        .fc-controls {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+        .fc-btn {
+            border: none;
+            padding: 0.9rem 2rem;
+            border-radius: 30px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: #fff;
+        }
+        .fc-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+        .fc-btn.good {
+            background: #28a745;
+        }
+        .fc-btn.bad {
+            background: #dc3545;
+        }
+        .fc-btn:not(:disabled):hover {
+            transform: translateY(-3px);
+        }
+        .fc-link {
+            background: none;
+            border: none;
+            color: #6c757d;
+            text-decoration: underline;
+            cursor: pointer;
+            font-size: 0.85rem;
+            margin-top: 1rem;
+        }
+
+        /* ===== MAPA CONCEPTUAL ===== */
+        .map-container {
+            overflow-x: auto;
+            padding: 1rem 0;
+        }
+        .map-tree,
+        .map-tree ul {
+            list-style: none;
+        }
+        .map-tree ul {
+            display: none;
+            padding-left: 1.6rem;
+            margin-top: 0.6rem;
+            border-left: 3px solid var(--eq-gold);
+        }
+        .map-tree li.open>ul {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+        .map-tree li {
+            margin: 0.4rem 0;
+        }
+        .map-node {
+            display: inline-block;
+            background: var(--eq-blue);
+            color: #fff;
+            padding: 0.6rem 1.1rem;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        .map-node:hover {
+            background: var(--eq-gold);
+            color: var(--eq-dark);
+            transform: translateX(4px);
+        }
+        .map-node.root {
+            background: var(--accent);
+            font-size: 1.15rem;
+        }
+        .map-node.branch {
+            background: var(--eq-light);
+        }
+        .map-leaf {
+            display: inline-block;
+            background: var(--sand);
+            color: var(--text);
+            padding: 0.45rem 0.9rem;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            border: 2px solid var(--eq-gold);
+        }
+        li.has-children>.map-node::before {
+            content: '▶ ';
+            font-size: 0.8em;
+        }
+        li.has-children.open>.map-node::before {
+            content: '▼ ';
+            font-size: 0.8em;
+        }
+
+        /* ===== GLOSARIO ===== */
+        .glossary-term {
+            background: var(--white);
+            border: 2px solid var(--eq-gold);
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 0.8rem 0;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .glossary-term:hover {
+            background: #fff9e6;
+            transform: translateX(5px);
+        }
+        .glossary-definition {
+            display: none;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--eq-gold);
+        }
+        .glossary-definition.show {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        /* ===== ERRORES ===== */
+        .error-card {
+            background: linear-gradient(135deg, #ffe6e6 0%, #ffb3b3 100%);
+            border-left: 5px solid #dc3545;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-radius: 0 12px 12px 0;
+        }
+        .error-title {
+            color: #dc3545;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        .correction {
+            background: #d4edda;
+            border-left: 3px solid #28a745;
+            padding: 1rem;
+            margin-top: 1rem;
+            border-radius: 0 8px 8px 0;
+        }
+
+        /* ===== QUIZ ===== */
+        .quiz-container {
+            background: linear-gradient(135deg, var(--eq-blue) 0%, var(--eq-light) 100%);
+            color: var(--white);
+            border-radius: 16px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+        .quiz-question {
+            font-size: 1.4rem;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+        .quiz-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+        }
+        .quiz-option {
+            background: var(--white);
+            color: var(--text);
+            border: 3px solid transparent;
+            padding: 1rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        .quiz-option:hover {
+            border-color: var(--eq-gold);
+            transform: translateY(-3px);
+        }
+        .quiz-option.correct {
+            background: #4caf50;
+            color: white;
+            border-color: #2e7d32;
+        }
+        .quiz-option.incorrect {
+            background: #f44336;
+            color: white;
+            border-color: #c62828;
+        }
+        .quiz-option:disabled {
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+        .quiz-feedback {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            border-radius: 8px;
+            display: none;
+        }
+        .quiz-progress {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+        .quiz-progress span {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--eq-dark);
+            color: var(--white);
+            text-align: center;
+            padding: 2.5rem 1.5rem;
+            margin-top: 3rem;
+            border-top: 5px solid var(--eq-gold);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+            h2 {
+                font-size: 1.5rem;
+            }
+            h3 {
+                font-size: 1.2rem;
+            }
+            .logo-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .logo-EQ {
+                width: 80px;
+            }
+            .container {
+                padding: 1rem;
+            }
+            .card {
+                padding: 1.5rem;
+            }
+            .nav-buttons {
+                gap: 0.4rem;
+            }
+            .nav-btn {
+                padding: 0.5rem 0.9rem;
+                font-size: 0.8rem;
+            }
+            .quiz-options {
+                grid-template-columns: 1fr;
+            }
+            .tabs {
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                padding-bottom: 0.5rem;
+            }
+            .tab {
+                flex-shrink: 0;
+                padding: 0.6rem 1rem;
+                font-size: 0.9rem;
+            }
+            .flashcard-scene {
+                height: 360px;
+            }
+            .fc-face {
+                font-size: 1rem;
+                padding: 1rem;
+            }
+            .fc-controls {
+                flex-direction: column;
+                align-items: center;
+            }
+            .fc-btn {
+                width: 100%;
+                max-width: 280px;
+            }
+        }
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.4rem;
+            }
+            .subtitle {
+                font-size: 0.9rem;
+            }
+            header {
+                padding: 1rem;
+            }
+            .card {
+                padding: 1rem;
+            }
+            .nav-btn {
+                padding: 0.4rem 0.7rem;
+                font-size: 0.75rem;
+            }
+        }
+        /* ===== IMÁGENES ===== */
+        .img-container {
+            text-align: center;
+            margin: 1.8rem 0;
+        }
+        .img-container img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+            margin-left: auto;
+            margin-right: auto;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px var(--shadow);
+        }
+        .card ul,
+        .info-box ul,
+        .bio-box ul,
+        .pharma-box ul {
+            padding-left: 1.8rem;
+            margin: 0.6rem 0;
+        }
+        .card ul ul,
+        .info-box ul ul {
+            padding-left: 2.2rem;
+            margin-top: 0.2rem;
+            margin-bottom: 0.4rem;
+            list-style-type: circle;
+        }
+        .card li,
+        .info-box li {
+            margin-bottom: 0.6rem;
+            line-height: 1.6;
+        }
+        .card li strong,
+        .info-box li strong {
+            display: inline-block;
+            margin-right: 0.3rem;
+        }
+        .img-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            margin: 1rem 0;
+        }
+        .img-grid figure {
+            max-width: 200px;
+            text-align: center;
+            background: var(--white);
+            padding: 0.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px var(--shadow);
+        }
+        .img-grid figure img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+        .img-grid figcaption {
+            font-size: 0.85rem;
+            margin-top: 0.3rem;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+            <img src="Logo-EQ.png" alt="Logo EQ" class="logo-EQ" />
+            <div>
+                <h1>Elementos de Química</h1>
+                <p class="subtitle">Comprender la materia - Cuidar la vida</p>
+                <p class="subtitle">Clase 11: Ácidos y Bases</p>
+            </div>
+        </div>
+    </header>
+
+    <nav class="nav-container">
+        <div class="nav-buttons">
+            <button class="nav-btn active" onclick="showSection('inicio',this)">🏠 Inicio</button>
+            <button class="nav-btn" onclick="showSection('conceptos',this)">📚 Conceptos</button>
+            <button class="nav-btn" onclick="showSection('mapa',this)">🗺️ Mapa</button>
+            <button class="nav-btn" onclick="showSection('flashcards',this)">🃏 Flashcards</button>
+            <button class="nav-btn" onclick="showSection('herramientas',this)">🧮 Herramientas</button>
+            <button class="nav-btn" onclick="showSection('aplicaciones',this)">🏥 Aplicaciones</button>
+            <button class="nav-btn" onclick="showSection('mnemotecnias',this)">🧠 Nemotecnias</button>
+            <button class="nav-btn" onclick="showSection('glosario',this)">📖 Glosario</button>
+            <button class="nav-btn" onclick="showSection('errores',this)">⚠️ Errores</button>
+            <button class="nav-btn" onclick="showSection('bibliografia',this)">📚 Bibliografía</button>
+            <button class="nav-btn" onclick="showSection('quiz',this)">🎯 Quiz</button>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <!-- ==================== INICIO ==================== -->
+        <section id="inicio" class="section active">
+            <div class="card">
+                <h2>🎯 Objetivos de la Clase 11</h2>
+                <div class="info-box">
+                    <ul style="font-size:1.1rem; line-height:2;">
+                        <li>✓ Distinguir ácidos y bases según las teorías de Arrhenius, Brønsted–Lowry y Lewis.</li>
+                        <li>✓ Explicar el concepto de equilibrio iónico.</li>
+                        <li>✓ Escribir el equilibrio iónico del agua y conocer el valor de su constante (Kw).</li>
+                        <li>✓ Conocer y explicar el concepto de pH y su relación con la concentración de H₃O⁺.</li>
+                        <li>✓ Relacionar los conceptos de acidez y basicidad con procesos fisiológicos y clínicos.</li>
+                    </ul>
+                </div>
+                <h3>🩺 Relevancia para Ciencias de la Salud</h3>
+                <div class="bio-box">
+                    <strong>¿Por qué es importante entender ácidos y bases en salud?</strong><br>
+                    El equilibrio ácido-base es fundamental para la vida. El organismo mantiene un pH sanguíneo estricto (7.35–7.45) mediante sistemas buffer. Alteraciones como acidosis o alcalosis pueden ser mortales.
+                    <ul style="margin-top:0.8rem;">
+                        <li>• El <strong>pH sanguíneo</strong> es un indicador clínico crítico.</li>
+                        <li>• Los <strong>fármacos</strong> muchas veces son ácidos o bases débiles; su absorción y distribución dependen del pH.</li>
+                        <li>• El <strong>jugo gástrico</strong> (pH ~1.5–2) activa enzimas digestivas.</li>
+                        <li>• Los <strong>sistemas buffer</strong> (bicarbonato, fosfato, proteínas) mantienen la homeostasis.</li>
+                    </ul>
+                </div>
+                <div class="img-container">
+                    <!-- IMAGEN: ph-salud.png → gráfico de escala de pH con ejemplos corporales -->
+                    <img src="ph-salud.png" alt="pH en el cuerpo humano" style="max-width:600px;">
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== CONCEPTOS ==================== -->
+        <section id="conceptos" class="section">
+            <div class="card">
+                <h2>📚 Conceptos Fundamentales</h2>
+                <div id="conceptos-tabs" class="tab-group">
+                    <div class="tabs">
+                        <button class="tab active" onclick="showTab('conceptos-tabs','sub-teorias',this)">🧪 Teorías</button>
+                        <button class="tab" onclick="showTab('conceptos-tabs','sub-equilibrio',this)">⚖️ Equilibrio iónico</button>
+                        <button class="tab" onclick="showTab('conceptos-tabs','sub-ph',this)">📊 pH y pOH</button>
+                    </div>
+
+                    <!-- Teorías -->
+                    <div id="sub-teorias" class="tab-content active">
+                        <h3>Teorías de Ácidos y Bases</h3>
+                        <div class="table-responsive">
+                            <table>
+                                <tr><th>Teoría</th><th>Definición de ácido</th><th>Definición de base</th><th>Limitación</th></tr>
+                                <tr><td><strong>Arrhenius</strong></td><td>Produce H⁺ en agua</td><td>Produce OH⁻ en agua</td><td>Solo en medio acuoso; no explica NH₃</td></tr>
+                                <tr><td><strong>Brønsted–Lowry</strong></td><td>Dona protones (H⁺)</td><td>Acepta protones (H⁺)</td><td>Requiere H en la molécula</td></tr>
+                                <tr><td><strong>Lewis</strong></td><td>Acepta pares de electrones</td><td>Dona pares de electrones</td><td>Muy amplia, incluye sustancias sin H</td></tr>
+                            </table>
+                        </div>
+                        <div class="tip-box">
+                            <strong>Par conjugado:</strong> Un ácido y su base conjugada se diferencian por un protón (H⁺).<br>
+                            Ejemplo: HCl / Cl⁻ ; NH₄⁺ / NH₃.
+                        </div>
+                        <div class="info-box">
+                            <strong>Teoría de Lewis en salud:</strong> Muchos iones metálicos (Fe³⁺, Cu²⁺) actúan como ácidos de Lewis al aceptar electrones de ligandos biológicos.
+                        </div>
+                        <div class="img-container">
+                            <!-- IMAGEN: pares-conjugados.png → esquema de ácido/base conjugados -->
+                            <img src="pares-conjugados.png" alt="Pares conjugados ácido-base" style="max-width:400px;">
+                        </div>
+                    </div>
+
+                    <!-- Equilibrio iónico -->
+                    <div id="sub-equilibrio" class="tab-content">
+                        <h3>Equilibrio Iónico del Agua</h3>
+                        <p>El agua se ioniza en pequeña medida:</p>
+                        <p style="font-size:1.2rem;text-align:center;background:#eef;padding:0.5rem;border-radius:8px;">
+                            2 H₂O ⇌ H₃O⁺ + OH⁻
+                        </p>
+                        <p>La constante de equilibrio, llamada <strong>producto iónico del agua (K<sub>w</sub>)</strong>, a 25°C vale:</p>
+                        <p style="font-size:1.3rem;text-align:center;background:var(--eq-gold);color:var(--eq-dark);padding:0.5rem;border-radius:8px;">
+                            K<sub>w</sub> = [H₃O⁺] · [OH⁻] = 1.0 × 10⁻¹⁴
+                        </p>
+                        <p>En agua pura: [H₃O⁺] = [OH⁻] = 1.0 × 10⁻⁷ M.</p>
+                        <div class="bio-box">
+                            <strong>Importancia clínica:</strong> El equilibrio iónico del agua es la base del pH sanguíneo. Los riñones y pulmones regulan la concentración de H⁺ y HCO₃⁻.
+                        </div>
+                    </div>
+
+                    <!-- pH -->
+                    <div id="sub-ph" class="tab-content">
+                        <h3>pH y pOH</h3>
+                        <p>El pH es una medida de acidez: <strong>pH = –log [H₃O⁺]</strong>.</p>
+                        <p>De forma análoga: <strong>pOH = –log [OH⁻]</strong>.</p>
+                        <p>Relación a 25°C: <strong>pH + pOH = 14</strong>.</p>
+                        <div class="table-responsive">
+                            <table>
+                                <tr><th>pH</th><th>[H₃O⁺] (M)</th><th>Clasificación</th></tr>
+                                <tr><td>&lt; 7</td><td>&gt; 1×10⁻⁷</td><td>Ácida</td></tr>
+                                <tr><td>= 7</td><td>= 1×10⁻⁷</td><td>Neutra</td></tr>
+                                <tr><td>&gt; 7</td><td>&lt; 1×10⁻⁷</td><td>Básica</td></tr>
+                            </table>
+                        </div>
+                        <div class="tip-box">
+                            <strong>Ejemplos de pH en el cuerpo:</strong><br>
+                            • Jugo gástrico: 1.5 – 2.0<br>
+                            • Orina: 4.6 – 8.0 (variable)<br>
+                            • Sangre: 7.35 – 7.45 (estricto)<br>
+                            • Saliva: 6.5 – 7.5
+                        </div>
+                        <div class="img-container">
+                            <!-- IMAGEN: escala-ph.png → escala de pH con ejemplos -->
+                            <img src="escala-ph.png" alt="Escala de pH" style="max-width:500px;">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== MAPA CONCEPTUAL ==================== -->
+        <section id="mapa" class="section">
+            <div class="card">
+                <h2>🗺️ Mapa Conceptual Interactivo</h2>
+                <p style="margin-bottom:1rem;">Haz <strong>clic</strong> en cada nodo para desplegar u ocultar sus ramas.</p>
+                <div class="map-container">
+                    <ul class="map-tree">
+                        <li class="has-children">
+                            <div class="map-node root" onclick="toggleMap(this)">🧪 Ácidos y Bases</div>
+                            <ul>
+                                <li class="has-children">
+                                    <div class="map-node branch" onclick="toggleMap(this)">Teorías</div>
+                                    <ul>
+                                        <li><span class="map-leaf">Arrhenius (H⁺ / OH⁻)</span></li>
+                                        <li><span class="map-leaf">Brønsted–Lowry (protones)</span></li>
+                                        <li><span class="map-leaf">Lewis (electrones)</span></li>
+                                    </ul>
+                                </li>
+                                <li class="has-children">
+                                    <div class="map-node branch" onclick="toggleMap(this)">Equilibrio iónico</div>
+                                    <ul>
+                                        <li><span class="map-leaf">Ionización del agua</span></li>
+                                        <li><span class="map-leaf">K<sub>w</sub> = 1×10⁻¹⁴</span></li>
+                                        <li><span class="map-leaf">pH + pOH = 14</span></li>
+                                    </ul>
+                                </li>
+                                <li class="has-children">
+                                    <div class="map-node branch" onclick="toggleMap(this)">Escala de pH</div>
+                                    <ul>
+                                        <li><span class="map-leaf">Ácido (pH &lt; 7)</span></li>
+                                        <li><span class="map-leaf">Neutro (pH = 7)</span></li>
+                                        <li><span class="map-leaf">Básico (pH &gt; 7)</span></li>
+                                    </ul>
+                                </li>
+                                <li class="has-children">
+                                    <div class="map-node branch" onclick="toggleMap(this)">Aplicaciones en salud</div>
+                                    <ul>
+                                        <li><span class="map-leaf">pH sanguíneo (7.35–7.45)</span></li>
+                                        <li><span class="map-leaf">Sistemas buffer (HCO₃⁻, Hb)</span></li>
+                                        <li><span class="map-leaf">Fármacos y absorción</span></li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== FLASHCARDS ==================== -->
+        <section id="flashcards" class="section">
+            <div class="card">
+                <h2>🃏 Flashcards de Estudio</h2>
+                <p>Haz <strong>clic</strong> en la tarjeta para voltearla y ver la respuesta. Luego califícate con honestidad.</p>
+
+                <div class="fc-stats">
+                    <span class="fc-stat good">✅ Buenas: <span id="fc-good">0</span></span>
+                    <span class="fc-stat bad">❌ Malas: <span id="fc-bad">0</span></span>
+                    <span class="fc-stat pending">⏳ Pendientes: <span id="fc-left">0</span></span>
+                    <span class="fc-stat total">📈 Historial: <span id="fc-hist">0 ✓ / 0 ✗</span></span>
+                </div>
+                <div class="fc-progress"><div class="fc-progress-bar" id="fc-bar"></div></div>
+
+                <div class="flashcard-scene" id="fc-scene">
+                    <div class="flashcard" id="fc-card" onclick="flipCard()">
+                        <div class="fc-face fc-front">
+                            <div class="fc-label">PREGUNTA</div>
+                            <div id="fc-question"></div>
+                            <span class="fc-hint">Clic para voltear ✨</span>
+                        </div>
+                        <div class="fc-face fc-back">
+                            <div class="fc-label">RESPUESTA</div>
+                            <div id="fc-answer"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="fc-controls" id="fc-controls">
+                    <button class="fc-btn good" id="btn-fc-good" onclick="gradeCard(true)" disabled>✅ La sabía</button>
+                    <button class="fc-btn bad" id="btn-fc-bad" onclick="gradeCard(false)" disabled>❌ No la sabía</button>
+                </div>
+
+                <div id="fc-summary" class="calc-result" style="max-width:720px;margin:1rem auto;"></div>
+                <div style="text-align:center;">
+                    <button class="calc-button" onclick="resetFlashcards()">🔄 Reiniciar Flashcards</button><br>
+                    <button class="fc-link" onclick="borrarHistorial()">Borrar historial acumulado</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== HERRAMIENTAS ==================== -->
+        <section id="herramientas" class="section">
+            <div class="card">
+                <h2>🧮 Herramientas Interactivas</h2>
+                <div id="herramientas-tabs" class="tab-group">
+                    <div class="tabs">
+                        <button class="tab active" onclick="showTab('herramientas-tabs','calc-ph',this)">📊 Calculadora de pH</button>
+                        <button class="tab" onclick="showTab('herramientas-tabs','calc-conv',this)">🔄 Conversión [H⁺] ↔ pH</button>
+                    </div>
+
+                    <!-- Calculadora de pH -->
+                    <div id="calc-ph" class="tab-content active">
+                        <div class="calculator">
+                            <div class="calc-title">📊 Calcular pH a partir de [H₃O⁺]</div>
+                            <p>Ingresa la concentración de iones hidronio (M) y obtén el pH.</p>
+                            <div class="calc-input-group">
+                                <label>Concentración de H₃O⁺ (M):</label>
+                                <input type="number" id="ph-input" value="1.0e-3" step="1e-5">
+                            </div>
+                            <button class="calc-button" onclick="calcularPH()">Calcular pH</button>
+                            <div id="resultado-ph" class="calc-result"></div>
+                        </div>
+                    </div>
+
+                    <!-- Conversión -->
+                    <div id="calc-conv" class="tab-content">
+                        <div class="calculator">
+                            <div class="calc-title">🔄 Conversión entre pH y [H₃O⁺]</div>
+                            <p>Ingresa el pH y obtén la concentración de H₃O⁺.</p>
+                            <div class="calc-input-group">
+                                <label>Valor de pH:</label>
+                                <input type="number" id="ph-conv-input" value="4.5" step="0.1">
+                            </div>
+                            <button class="calc-button" onclick="calcularH3O()">Calcular [H₃O⁺]</button>
+                            <div id="resultado-conv" class="calc-result"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== APLICACIONES EN SALUD ==================== -->
+        <section id="aplicaciones" class="section">
+            <div class="card">
+                <h2>🏥 Aplicaciones en Ciencias de la Salud</h2>
+                <p>El equilibrio ácido-base es clave en fisiología y práctica clínica. Aquí algunos ejemplos directos:</p>
+
+                <div class="img-grid">
+                    <figure>
+                        <img src="ph-sangre.png" alt="pH sanguíneo">
+                        <figcaption>pH sanguíneo 7.35–7.45</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="buffer-bicarbonato.png" alt="Sistema buffer bicarbonato">
+                        <figcaption>Buffer bicarbonato: CO₂/HCO₃⁻</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="medicamentos-ph.png" alt="Absorción de fármacos">
+                        <figcaption>Absorción depende del pH</figcaption>
+                    </figure>
+                </div>
+
+                <h3>🩸 pH y gases en sangre</h3>
+                <div class="bio-box">
+                    <ul>
+                        <li><strong>pH arterial normal:</strong> 7.35 – 7.45 (ligeramente alcalino).</li>
+                        <li><strong>Acidosis:</strong> pH &lt; 7.35 (puede ser metabólica o respiratoria).</li>
+                        <li><strong>Alcalosis:</strong> pH &gt; 7.45 (metabólica o respiratoria).</li>
+                        <li>Los pulmones regulan CO₂ (ácido carbónico) y los riñones regulan HCO₃⁻.</li>
+                    </ul>
+                </div>
+
+                <h3>💊 Fármacos y absorción</h3>
+                <div class="pharma-box">
+                    <ul>
+                        <li>Los <strong>ácidos débiles</strong> (ej. aspirina) se absorben mejor en el estómago (pH ácido).</li>
+                        <li>Las <strong>bases débiles</strong> (ej. anestésicos) se absorben mejor en el intestino (pH alcalino).</li>
+                        <li>El pH influye en la distribución y excreción de los fármacos.</li>
+                    </ul>
+                </div>
+
+                <h3>🧪 Diagnóstico y laboratorio</h3>
+                <div class="info-box">
+                    <ul>
+                        <li><strong>pH de la orina:</strong> 4.6 – 8.0; ayuda a diagnosticar infecciones o trastornos metabólicos.</li>
+                        <li><strong>pH gástrico:</strong> mide secreción ácida; útil en úlceras y reflujo.</li>
+                        <li><strong>Electrolitos:</strong> Na⁺, K⁺, Cl⁻, HCO₃⁻ se miden en sangre para evaluar el equilibrio.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== MNEMOTECNIAS ==================== -->
+        <section id="mnemotecnias" class="section">
+            <div class="card">
+                <h2>🧠 Nemotecnias y Reglas Mnemotécnicas</h2>
+
+                <div class="mnemonic-card" style="background:linear-gradient(135deg,#f0f8ff 0%,#d4edda 100%);border:3px solid var(--eq-gold);border-radius:12px;padding:1.5rem;margin:1rem 0;">
+                    <div style="color:var(--eq-blue);font-weight:700;font-size:1.2rem;">⚡ "Arrhenius: ácido da H⁺, base da OH⁻"</div>
+                    <p>Para recordar la teoría de Arrhenius: el ácido <strong>produce</strong> H⁺ en agua; la base <strong>produce</strong> OH⁻.</p>
+                </div>
+
+                <div class="mnemonic-card" style="background:linear-gradient(135deg,#fff5f5 0%,#ffe0e0 100%);border:3px solid var(--accent);border-radius:12px;padding:1.5rem;margin:1rem 0;">
+                    <div style="color:var(--accent);font-weight:700;font-size:1.2rem;">📊 "Brønsted–Lowry: dona/acepta protones"</div>
+                    <p>Ácido = <strong>dona</strong> H⁺ ; Base = <strong>acepta</strong> H⁺.</p>
+                </div>
+
+                <div class="mnemonic-card" style="background:linear-gradient(135deg,#f0f8ff 0%,#d4edda 100%);border:3px solid var(--eq-gold);border-radius:12px;padding:1.5rem;margin:1rem 0;">
+                    <div style="color:var(--eq-blue);font-weight:700;font-size:1.2rem;">🧪 "Lewis: electrones, no protones"</div>
+                    <p>Ácido de Lewis = <strong>acepta</strong> pares de electrones; Base de Lewis = <strong>dona</strong> pares.</p>
+                </div>
+
+                <div class="mnemonic-card" style="background:linear-gradient(135deg,#fff5f5 0%,#ffe0e0 100%);border:3px solid var(--accent);border-radius:12px;padding:1.5rem;margin:1rem 0;">
+                    <div style="color:var(--accent);font-weight:700;font-size:1.2rem;">💧 "pH = –log[H⁺]"</div>
+                    <p>Recuerda: pH <strong>P</strong>otencia de <strong>H</strong>idrogeniones.</p>
+                </div>
+
+                <div class="mnemonic-card" style="background:linear-gradient(135deg,#f0f8ff 0%,#d4edda 100%);border:3px solid var(--eq-gold);border-radius:12px;padding:1.5rem;margin:1rem 0;">
+                    <div style="color:var(--eq-blue);font-weight:700;font-size:1.2rem;">📈 "pH + pOH = 14"</div>
+                    <p>A 25°C, la suma de pH y pOH siempre es 14.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== GLOSARIO ==================== -->
+        <section id="glosario" class="section">
+            <div class="card">
+                <h2>📖 Glosario Interactivo</h2>
+                <p style="margin-bottom:1.5rem;">Haz clic en cada término para ver su definición:</p>
+
+                <div class="glossary-term" onclick="toggleDefinition(this)"><strong>Ácido de Arrhenius</strong><div class="glossary-definition">Sustancia que en agua produce iones H⁺ (hidrógeno).</div></div>
+                <div class="glossary-term" onclick="toggleDefinition(this)"><strong>Base de Arrhenius</strong><div class="glossary-definition">Sustancia que en agua produce iones OH⁻ (hidróxido).</div></div>
+                <div class="glossary-term" onclick="toggleDefinition(this)"><strong>Ácido de Brønsted–Lowry</strong><div class="glossary-definition">Especie que dona un protón (H⁺).</div></div>
+                <div class="glossary-term" onclick="toggleDefinition(this)"><strong>Base de Brønsted–Lowry</strong><div class="glossary-definition">Especie que acepta un protón (H⁺).</div></div>
+                <div class="glossary-term" onclick="toggleDefinition(this)"><strong>Ácido de Lewis</strong><div class="glossary-definition">Especie que acepta un par de electrones.</div></div>
+                <div class="glossary-term" onclick="toggleDefinition(this)"><strong>Base de Lewis</strong><div class="glossary-definition">Especie que dona un par de electrones.</div></div>
+                <div class="glossary-term" onclick="toggleDefinition(this)"><strong>Par conjugado</strong><div class="glossary-definition">Un ácido y su base conjugada se diferencian por un protón (H⁺).</div></div>
+                <div class="glossary-term" onclick="toggleDefinition(this)"><strong>K<sub>w</sub> (producto iónico del agua)</strong><div class="glossary-definition">Constante de equilibrio de la ionización del agua; a 25°C vale 1.0×10⁻¹⁴.</div></div>
+                <div class="glossary-term" onclick="toggleDefinition(this)"><strong>pH</strong><div class="glossary-definition">Medida de la acidez; pH = –log[H₃O⁺].</div></div>
+                <div class="glossary-term" onclick="toggleDefinition(this)"><strong>pOH</strong><div class="glossary-definition">Medida de la basicidad; pOH = –log[OH⁻].</div></div>
+                <div class="glossary-term" onclick="toggleDefinition(this)"><strong>Sistema buffer</strong><div class="glossary-definition">Solución que resiste cambios de pH al agregar ácido o base.</div></div>
+            </div>
+        </section>
+
+        <!-- ==================== ERRORES COMUNES ==================== -->
+        <section id="errores" class="section">
+            <div class="card">
+                <h2>⚠️ Errores Comunes de Estudiantes</h2>
+
+                <div class="error-card">
+                    <div class="error-title">❌ Error 1: Confundir ácido y base en Brønsted–Lowry</div>
+                    <p><strong>Error:</strong> Pensar que ácido es el que acepta H⁺.</p>
+                    <div class="correction"><strong>✓ Corrección:</strong> Ácido <strong>dona</strong> H⁺; base <strong>acepta</strong> H⁺.</div>
+                </div>
+
+                <div class="error-card">
+                    <div class="error-title">❌ Error 2: Olvidar que [H⁺] y [OH⁻] son inversas</div>
+                    <p><strong>Error:</strong> Creer que en una solución ácida también hay alta [OH⁻].</p>
+                    <div class="correction"><strong>✓ Corrección:</strong> K<sub>w</sub> = [H⁺][OH⁻]; si uno aumenta, el otro disminuye.</div>
+                </div>
+
+                <div class="error-card">
+                    <div class="error-title">❌ Error 3: pH y acidez directa</div>
+                    <p><strong>Error:</strong> Pensar que pH alto significa más ácido.</p>
+                    <div class="correction"><strong>✓ Corrección:</strong> pH bajo = ácido; pH alto = básico.</div>
+                </div>
+
+                <div class="error-card">
+                    <div class="error-title">❌ Error 4: No usar unidades correctas en pH</div>
+                    <p><strong>Error:</strong> No convertir concentración a M (mol/L).</p>
+                    <div class="correction"><strong>✓ Corrección:</strong> [H⁺] siempre en molaridad para usar pH = –log[H⁺].</div>
+                </div>
+
+                <div class="error-card">
+                    <div class="error-title">❌ Error 5: Aplicar teoría de Arrhenius a reacciones en fase gaseosa</div>
+                    <p><strong>Error:</strong> Usar Arrhenius para sustancias que no están en agua.</p>
+                    <div class="correction"><strong>✓ Corrección:</strong> Arrhenius solo aplica en disolución acuosa; para otros casos usar Brønsted–Lowry o Lewis.</div>
+                </div>
+
+                <div class="tip-box" style="margin-top:2rem;">
+                    <strong>💡 Consejo:</strong> Practica con los ejercicios y usa las herramientas interactivas para verificar tus cálculos.
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== BIBLIOGRAFÍA ==================== -->
+        <section id="bibliografia" class="section">
+            <div class="card">
+                <h2>📚 Bibliografía Universitaria</h2>
+
+                <h3>Libros de Química General</h3>
+                <div class="info-box">
+                    <strong>1. Chang, R., & Goldsby, K. A. (2017).</strong> <em>Química</em> (12ª ed.). McGraw-Hill.<br>
+                    • <strong>Capítulo 15:</strong> Equilibrio ácido-base.<br>
+                    • <strong>Capítulo 16:</strong> Equilibrio de solubilidad y complejos.
+                </div>
+                <div class="info-box">
+                    <strong>2. Brown, T. L., LeMay, H. E., Bursten, B. E., & Murphy, C. J. (2018).</strong> <em>Química: La Ciencia Central</em> (13ª ed.). Pearson.<br>
+                    • <strong>Capítulo 16:</strong> Equilibrio ácido-base.<br>
+                    • <strong>Capítulo 17:</strong> Aspectos adicionales de los equilibrios.
+                </div>
+                <div class="info-box">
+                    <strong>3. Petrucci, R. H., Herring, F. G., Madura, J. D., & Bissonnette, C. (2017).</strong> <em>Química General: Principios y Aplicaciones Modernas</em> (11ª ed.). Pearson.<br>
+                    • <strong>Capítulo 16:</strong> Ácidos y bases.<br>
+                    • <strong>Capítulo 17:</strong> Equilibrios de ácidos y bases.
+                </div>
+
+                <h3>Recursos en Línea</h3>
+                <div class="bio-box">
+                    <strong>Simulador de pH (PhET):</strong> <a href="https://phet.colorado.edu/sims/html/ph-scale/latest/ph-scale_es.html" target="_blank" style="color:var(--eq-blue);">PhET - pH Scale</a><br>
+                    <strong>Calculadora de pH:</strong> <a href="https://www.omnicalculator.com/chemistry/ph" target="_blank" style="color:var(--eq-blue);">Omni Calculator</a><br>
+                    <strong>Khan Academy - Ácidos y Bases:</strong> <a href="https://es.khanacademy.org/science/chemistry" target="_blank" style="color:var(--eq-blue);">https://es.khanacademy.org</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== QUIZ ==================== -->
+        <section id="quiz" class="section">
+            <div class="card">
+                <h2>🎯 Quiz de Autoevaluación</h2>
+                <p>Se mostrarán <strong>10 preguntas al azar</strong> de un total de 30. Al finalizar, podrás cargar una nueva ronda.</p>
+                <div id="quiz-container"></div>
+                <div style="text-align:center;margin-top:2rem;">
+                    <button class="calc-button" onclick="cargarQuiz()">🔄 Nueva ronda</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer class="footer">
+        <p style="font-size:1.2rem;margin-bottom:0.5rem;">🎓 Universidad Peruana Cayetano Heredia</p>
+        <p>Unidad de Formación Básica Integral · Curso: Elementos de Química</p>
+        <p style="margin-top:0.5rem;font-style:italic;">"La química es el puente entre la materia y la vida"</p>
+        <p style="margin-top:2rem;font-size:0.9rem;">© 2026 · Material educativo para estudiantes de ciencias de la salud</p>
+    </footer>
+
+    <script>
+        // ============================================================
+        //  NAVEGACIÓN
+        // ============================================================
+        function showSection(sectionId, btn) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showTab(groupId, tabId, btn) {
+            const group = document.getElementById(groupId);
+            group.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            group.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            if (btn) btn.classList.add('active');
+        }
+
+        // ============================================================
+        //  MAPA CONCEPTUAL
+        // ============================================================
+        function toggleMap(node) {
+            node.parentElement.classList.toggle('open');
+        }
+
+        // ============================================================
+        //  GLOSARIO
+        // ============================================================
+        function toggleDefinition(el) {
+            const def = el.querySelector('.glossary-definition');
+            def.classList.toggle('show');
+            el.style.background = def.classList.contains('show') ? '#fff9e6' : 'var(--white)';
+        }
+
+        // ============================================================
+        //  FLASHCARDS (20 tarjetas sobre ácidos/bases/pH)
+        // ============================================================
+        const flashcards = [
+            { q: '¿Qué es un ácido según Arrhenius?', a: 'Sustancia que produce iones H⁺ en agua.' },
+            { q: '¿Qué es una base según Arrhenius?', a: 'Sustancia que produce iones OH⁻ en agua.' },
+            { q: '¿Qué es un ácido según Brønsted–Lowry?', a: 'Especie que dona un protón (H⁺).' },
+            { q: '¿Qué es una base según Brønsted–Lowry?', a: 'Especie que acepta un protón (H⁺).' },
+            { q: '¿Qué es un ácido según Lewis?', a: 'Especie que acepta un par de electrones.' },
+            { q: '¿Qué es una base según Lewis?', a: 'Especie que dona un par de electrones.' },
+            { q: '¿Qué es un par conjugado ácido-base?', a: 'Un ácido y su base conjugada se diferencian por un H⁺.' },
+            { q: 'Escribe la base conjugada del HCl.', a: 'Cl⁻.' },
+            { q: 'Escribe el ácido conjugado del NH₃.', a: 'NH₄⁺.' },
+            { q: '¿Cuál es la expresión de K<sub>w</sub>?', a: 'K<sub>w</sub> = [H₃O⁺] · [OH⁻] = 1.0×10⁻¹⁴.' },
+            { q: '¿Cuál es el pH de una solución neutra a 25°C?', a: 'pH = 7.' },
+            { q: '¿Qué relación existe entre pH y pOH?', a: 'pH + pOH = 14 (a 25°C).' },
+            { q: '¿Cuál es el pH de una solución con [H⁺] = 1×10⁻³ M?', a: 'pH = 3.' },
+            { q: '¿Cuál es la [H⁺] de una solución con pH = 5?', a: '[H⁺] = 1×10⁻⁵ M.' },
+            { q: '¿Cómo se clasifica una solución con pH = 4?', a: 'Ácida.' },
+            { q: '¿Cómo se clasifica una solución con pH = 9?', a: 'Básica (alcalina).' },
+            { q: '¿Qué rango de pH tiene la sangre humana?', a: '7.35 – 7.45.' },
+            { q: '¿Qué sistema buffer es el principal en sangre?', a: 'Bicarbonato (CO₂ / HCO₃⁻).' },
+            { q: '¿Qué ocurre en una acidosis metabólica?', a: 'Disminución del pH sanguíneo por exceso de ácido o pérdida de bicarbonato.' },
+            { q: '¿Por qué los ácidos débiles se absorben mejor en el estómago?', a: 'Porque el estómago tiene pH ácido (1.5–2), y los ácidos débiles no se ionizan, facilitando su paso a través de membranas.' }
+        ];
+
+        let fcIndex = 0,
+            fcFlipped = false,
+            fcGood = 0,
+            fcBad = 0,
+            fcDone = false;
+
+        function fcUpdateStats() {
+            document.getElementById('fc-good').textContent = fcGood;
+            document.getElementById('fc-bad').textContent = fcBad;
+            document.getElementById('fc-left').textContent = Math.max(0, flashcards.length - fcIndex);
+            const tg = parseInt(localStorage.getItem('fcTotalGood') || '0', 10);
+            const tb = parseInt(localStorage.getItem('fcTotalBad') || '0', 10);
+            document.getElementById('fc-hist').textContent = tg + ' ✓ / ' + tb + ' ✗';
+            document.getElementById('fc-bar').style.width = (fcIndex / flashcards.length * 100) + '%';
+        }
+
+        function fcRenderCard() {
+            const card = document.getElementById('fc-card');
+            card.classList.remove('flipped');
+            fcFlipped = false;
+            document.getElementById('fc-question').textContent = flashcards[fcIndex].q;
+            document.getElementById('fc-answer').textContent = flashcards[fcIndex].a;
+            document.getElementById('btn-fc-good').disabled = true;
+            document.getElementById('btn-fc-bad').disabled = true;
+            fcUpdateStats();
+        }
+
+        function flipCard() {
+            if (fcDone) return;
+            const card = document.getElementById('fc-card');
+            card.classList.toggle('flipped');
+            fcFlipped = card.classList.contains('flipped');
+            document.getElementById('btn-fc-good').disabled = !fcFlipped;
+            document.getElementById('btn-fc-bad').disabled = !fcFlipped;
+        }
+
+        function gradeCard(wasGood) {
+            if (!fcFlipped || fcDone) return;
+            if (wasGood) {
+                fcGood++;
+                localStorage.setItem('fcTotalGood', String(parseInt(localStorage.getItem('fcTotalGood') || '0', 10) + 1));
+            } else {
+                fcBad++;
+                localStorage.setItem('fcTotalBad', String(parseInt(localStorage.getItem('fcTotalBad') || '0', 10) + 1));
+            }
+            fcIndex++;
+            if (fcIndex < flashcards.length) {
+                fcRenderCard();
+            } else {
+                fcFinish();
+            }
+        }
+
+        function fcFinish() {
+            fcDone = true;
+            document.getElementById('fc-scene').style.display = 'none';
+            document.getElementById('fc-controls').style.display = 'none';
+            const total = fcGood + fcBad;
+            const pct = Math.round(fcGood / total * 100);
+            let msg = pct >= 80 ? '¡Excelente! Dominas el tema.' : (pct >= 60 ? '💪 ¡Bien! Repasa las que fallaste.' :
+                '📚 Necesitas repasar: vuelve a la pestaña Conceptos.');
+            const sum = document.getElementById('fc-summary');
+            sum.innerHTML = '<strong>📊 Resumen de la sesión:</strong><br>✅ Buenas: ' + fcGood + ' &nbsp; ❌ Malas: ' + fcBad +
+                '<br>Precisión: <strong>' + pct + '%</strong><br>' + msg;
+            sum.classList.add('show');
+            fcUpdateStats();
+        }
+
+        function resetFlashcards() {
+            fcIndex = 0;
+            fcGood = 0;
+            fcBad = 0;
+            fcDone = false;
+            document.getElementById('fc-scene').style.display = 'block';
+            document.getElementById('fc-controls').style.display = 'flex';
+            document.getElementById('fc-summary').classList.remove('show');
+            fcRenderCard();
+        }
+
+        function borrarHistorial() {
+            localStorage.removeItem('fcTotalGood');
+            localStorage.removeItem('fcTotalBad');
+            fcUpdateStats();
+        }
+
+        // ============================================================
+        //  HERRAMIENTAS: Calculadora de pH
+        // ============================================================
+        function calcularPH() {
+            const input = document.getElementById('ph-input');
+            let h = parseFloat(input.value);
+            if (isNaN(h) || h <= 0) {
+                alert('Ingresa una concentración positiva (ej. 1.0e-3).');
+                return;
+            }
+            const pH = -Math.log10(h);
+            const div = document.getElementById('resultado-ph');
+            div.innerHTML = '<strong>pH = ' + pH.toFixed(2) + '</strong><br>' +
+                'Concentración de H₃O⁺: ' + h.toExponential() + ' M';
+            div.classList.add('show');
+        }
+
+        // ============================================================
+        //  HERRAMIENTAS: Conversión pH -> [H⁺]
+        // ============================================================
+        function calcularH3O() {
+            const input = document.getElementById('ph-conv-input');
+            let pH = parseFloat(input.value);
+            if (isNaN(pH) || pH < 0 || pH > 14) {
+                alert('Ingresa un pH entre 0 y 14.');
+                return;
+            }
+            const h = Math.pow(10, -pH);
+            const div = document.getElementById('resultado-conv');
+            div.innerHTML = '<strong>[H₃O⁺] = ' + h.toExponential() + ' M</strong><br>' +
+                'pH = ' + pH.toFixed(2);
+            div.classList.add('show');
+        }
+
+        // ============================================================
+        //  QUIZ (30 preguntas, se muestran 10 al azar)
+        // ============================================================
+        const preguntasBase = [{
+            pregunta: 'Según Arrhenius, un ácido es una sustancia que en agua produce:',
+            opciones: ['Iones hidróxido (OH⁻)', 'Iones hidrógeno (H⁺)', 'Iones sodio (Na⁺)', 'Iones cloruro (Cl⁻)'],
+            correcta: 1,
+            explicacion: 'Arrhenius definió ácido como sustancia que produce H⁺ en agua.'
+        }, {
+            pregunta: 'Según Brønsted–Lowry, una base es una especie que:',
+            opciones: ['Dona protones', 'Acepta protones', 'Dona electrones', 'Acepta electrones'],
+            correcta: 1,
+            explicacion: 'Base de Brønsted–Lowry es la que acepta protones (H⁺).'
+        }, {
+            pregunta: '¿Cuál es la base conjugada del ácido acético (CH₃COOH)?',
+            opciones: ['CH₃COO⁻', 'CH₃COH', 'CH₃CO⁺', 'CH₄'],
+            correcta: 0,
+            explicacion: 'Al perder un H⁺, CH₃COOH se convierte en CH₃COO⁻.'
+        }, {
+            pregunta: '¿Cuál es el ácido conjugado del ion amonio (NH₄⁺)?',
+            opciones: ['NH₃', 'NH₄⁺ no tiene ácido conjugado', 'NH₂⁻', 'NH₃OH⁺'],
+            correcta: 0,
+            explicacion: 'El ácido conjugado de NH₃ es NH₄⁺; por tanto, la base conjugada de NH₄⁺ es NH₃.'
+        }, {
+            pregunta: 'El producto iónico del agua (K<sub>w</sub>) a 25°C es:',
+            opciones: ['1.0×10⁻⁷', '1.0×10⁻¹⁴', '1.0×10⁷', '1.0×10¹⁴'],
+            correcta: 1,
+            explicacion: 'K<sub>w</sub> = 1.0×10⁻¹⁴ a 25°C.'
+        }, {
+            pregunta: 'Una solución con [H₃O⁺] = 1.0×10⁻⁴ M tiene pH:',
+            opciones: ['4', '10', '–4', '14'],
+            correcta: 0,
+            explicacion: 'pH = –log(1×10⁻⁴) = 4.'
+        }, {
+            pregunta: 'Una solución con pH = 9 es:',
+            opciones: ['Ácida', 'Neutra', 'Básica', 'No se puede determinar'],
+            correcta: 2,
+            explicacion: 'pH > 7 indica solución básica (alcalina).'
+        }, {
+            pregunta: 'La sangre humana tiene un pH normal entre:',
+            opciones: ['7.0 – 7.2', '7.35 – 7.45', '7.5 – 7.8', '6.8 – 7.0'],
+            correcta: 1,
+            explicacion: 'El pH sanguíneo se mantiene entre 7.35 y 7.45.'
+        }, {
+            pregunta: 'El sistema buffer más importante en la sangre es:',
+            opciones: ['Buffer fosfato', 'Buffer bicarbonato', 'Buffer proteínas', 'Buffer amonio'],
+            correcta: 1,
+            explicacion: 'El sistema bicarbonato (CO₂ / HCO₃⁻) es el principal tampón sanguíneo.'
+        }, {
+            pregunta: '¿Qué es un ácido de Lewis?',
+            opciones: ['Dona protones', 'Acepta protones', 'Acepta pares de electrones', 'Dona pares de electrones'],
+            correcta: 2,
+            explicacion: 'Ácido de Lewis es una especie que acepta un par de electrones.'
+        }, {
+            pregunta: '¿Cuál de los siguientes es un ácido de Arrhenius?',
+            opciones: ['NaOH', 'NH₃', 'HCl', 'CH₃OH'],
+            correcta: 2,
+            explicacion: 'HCl produce H⁺ en agua, por lo tanto es ácido de Arrhenius.'
+        }, {
+            pregunta: '¿Cuál de los siguientes es una base de Arrhenius?',
+            opciones: ['H₂SO₄', 'KOH', 'HF', 'HNO₃'],
+            correcta: 1,
+            explicacion: 'KOH produce OH⁻ en agua, es base de Arrhenius.'
+        }, {
+            pregunta: 'En la reacción: NH₃ + H₂O ⇌ NH₄⁺ + OH⁻, el NH₃ actúa como:',
+            opciones: ['Ácido', 'Base', 'Sal', 'Catalizador'],
+            correcta: 1,
+            explicacion: 'NH₃ acepta un H⁺ del agua, por lo tanto es base de Brønsted–Lowry.'
+        }, {
+            pregunta: 'En la misma reacción NH₃ + H₂O ⇌ NH₄⁺ + OH⁻, el agua actúa como:',
+            opciones: ['Ácido', 'Base', 'Neutro', 'Anfótero'],
+            correcta: 0,
+            explicacion: 'El agua dona un H⁺ al NH₃, por lo tanto es ácido de Brønsted–Lowry.'
+        }, {
+            pregunta: '¿Cuál es la [H₃O⁺] en una solución con pH = 12?',
+            opciones: ['1×10⁻² M', '1×10⁻¹² M', '1×10² M', '1×10¹² M'],
+            correcta: 1,
+            explicacion: '[H⁺] = 10⁻¹² M.'
+        }, {
+            pregunta: 'Si una solución tiene [OH⁻] = 1×10⁻⁵ M, su pOH es:',
+            opciones: ['5', '9', '–5', '14'],
+            correcta: 0,
+            explicacion: 'pOH = –log(1×10⁻⁵) = 5.'
+        }, {
+            pregunta: 'Una solución con pH = 4 y otra con pH = 6, ¿cuántas veces más ácida es la primera?',
+            opciones: ['2 veces', '10 veces', '100 veces', '1000 veces'],
+            correcta: 2,
+            explicacion: 'Cada unidad de pH representa un factor 10; pH 4 es 100 veces más ácida que pH 6.'
+        }, {
+            pregunta: '¿Qué ocurre con la [H⁺] cuando el pH disminuye de 7 a 5?',
+            opciones: ['Disminuye 2 veces', 'Aumenta 2 veces', 'Aumenta 100 veces', 'Disminuye 100 veces'],
+            correcta: 2,
+            explicacion: 'pH baja 2 unidades → [H⁺] aumenta 10² = 100 veces.'
+        }, {
+            pregunta: 'El pH del jugo gástrico es aproximadamente:',
+            opciones: ['1.5 – 2', '5 – 6', '7', '8 – 9'],
+            correcta: 0,
+            explicacion: 'El jugo gástrico es muy ácido, pH ~1.5–2.'
+        }, {
+            pregunta: 'Un paciente con pH sanguíneo de 7.25 presenta:',
+            opciones: ['Alcalosis', 'Acidosis', 'Normal', 'No se puede determinar'],
+            correcta: 1,
+            explicacion: 'pH por debajo de 7.35 indica acidosis.'
+        }, {
+            pregunta: 'La teoría de Brønsted–Lowry no explica el carácter ácido de:',
+            opciones: ['HCl', 'H₂SO₄', 'NH₃', 'BF₃'],
+            correcta: 3,
+            explicacion: 'BF₃ no tiene H, pero es ácido de Lewis. Brønsted–Lowry requiere H para donar protones.'
+        }, {
+            pregunta: '¿Cuál es el pH de una solución 0.01 M de HCl (ácido fuerte)?',
+            opciones: ['2', '12', '–2', '1'],
+            correcta: 0,
+            explicacion: '[H⁺] = 0.01 M → pH = –log(0.01) = 2.'
+        }, {
+            pregunta: '¿Cuál es la base conjugada del H₂SO₄?',
+            opciones: ['HSO₄⁻', 'SO₄²⁻', 'H₂SO₄ no tiene base conjugada', 'H₃O⁺'],
+            correcta: 0,
+            explicacion: 'Al perder un H⁺, H₂SO₄ se convierte en HSO₄⁻.'
+        }, {
+            pregunta: '¿Cuál es el ácido conjugado del CO₃²⁻?',
+            opciones: ['HCO₃⁻', 'H₂CO₃', 'CO₂', 'H₂O'],
+            correcta: 0,
+            explicacion: 'CO₃²⁻ + H⁺ → HCO₃⁻.'
+        }, {
+            pregunta: 'En el equilibrio: H₂O + H₂O ⇌ H₃O⁺ + OH⁻, el agua actúa como:',
+            opciones: ['Ácido', 'Base', 'Ácido y base', 'Neutro'],
+            correcta: 2,
+            explicacion: 'Una molécula de agua dona H⁺ (ácido) y la otra acepta H⁺ (base); es anfótero.'
+        }, {
+            pregunta: 'El valor de pOH de una solución con pH = 8 es:',
+            opciones: ['6', '8', '14', '–6'],
+            correcta: 0,
+            explicacion: 'pOH = 14 – pH = 14 – 8 = 6.'
+        }, {
+            pregunta: '¿Cuál de los siguientes es un ejemplo de base de Lewis?',
+            opciones: ['AlCl₃', 'NH₃', 'BF₃', 'Fe³⁺'],
+            correcta: 1,
+            explicacion: 'NH₃ tiene un par de electrones libres y puede donarlos, por lo tanto es base de Lewis.'
+        }, {
+            pregunta: '¿Cuál de los siguientes es un ácido de Lewis?',
+            opciones: ['OH⁻', 'H₂O', 'AlCl₃', 'NH₃'],
+            correcta: 2,
+            explicacion: 'AlCl₃ tiene orbital vacío y acepta electrones, es ácido de Lewis.'
+        }, {
+            pregunta: 'El pH de la saliva humana normal varía entre:',
+            opciones: ['1 – 2', '6.5 – 7.5', '7.35 – 7.45', '8 – 9'],
+            correcta: 1,
+            explicacion: 'La saliva tiene pH entre 6.5 y 7.5, ligeramente ácido a neutro.'
+        }, {
+            pregunta: 'La absorción de fármacos ácidos débiles es mayor en:',
+            opciones: ['Estómago (pH ácido)', 'Intestino (pH alcalino)', 'Sangre (pH 7.4)', 'Orina'],
+            correcta: 0,
+            explicacion: 'Los ácidos débiles no se ionizan en medio ácido, por lo que atraviesan membranas más fácilmente.'
+        }];
+
+        let preguntasActuales = [];
+        let quizIndex = 0;
+        let quizAciertos = 0;
+        let quizRespondidas = 0;
+
+        function cargarQuiz() {
+            const shuffled = [...preguntasBase];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            preguntasActuales = shuffled.slice(0, 10);
+            quizIndex = 0;
+            quizAciertos = 0;
+            quizRespondidas = 0;
+            mostrarPregunta();
+        }
+
+        function mostrarPregunta() {
+            const container = document.getElementById('quiz-container');
+            if (quizIndex >= preguntasActuales.length) {
+                const total = preguntasActuales.length;
+                const pct = Math.round(quizAciertos / total * 100);
+                let msg = pct >= 80 ? '🎉 ¡Excelente!' : (pct >= 60 ? '💪 ¡Bien, sigue practicando!' :
+                    '📚 Revisa los conceptos y vuelve a intentarlo.');
+                container.innerHTML = `
+                    <div class="quiz-container" style="text-align:center;">
+                        <h3 style="color:var(--eq-gold);">¡Ronda completada!</h3>
+                        <p style="font-size:1.5rem;">✅ ${quizAciertos} de ${total} correctas</p>
+                        <p>Precisión: ${pct}%</p>
+                        <p>${msg}</p>
+                        <button class="calc-button" onclick="cargarQuiz()" style="margin-top:1.5rem;">🔄 Nueva ronda</button>
+                    </div>
+                `;
+                return;
+            }
+
+            const q = preguntasActuales[quizIndex];
+            const opcionesHtml = q.opciones.map((opt, idx) =>
+                `<button class="quiz-option" onclick="responderPregunta(${quizIndex}, ${idx}, this)">${opt}</button>`
+            ).join('');
+
+            container.innerHTML = `
+                <div class="quiz-container">
+                    <div class="quiz-progress">
+                        <span>Pregunta ${quizIndex+1} de ${preguntasActuales.length}</span>
+                        <span>✅ ${quizAciertos} correctas</span>
+                    </div>
+                    <div class="quiz-question">${q.pregunta}</div>
+                    <div class="quiz-options">${opcionesHtml}</div>
+                    <div class="quiz-feedback" id="feedback-actual"></div>
+                </div>
+            `;
+        }
+
+        function responderPregunta(idx, opcionSeleccionada, btn) {
+            const q = preguntasActuales[idx];
+            const fb = document.getElementById('feedback-actual');
+            const opts = btn.parentElement.querySelectorAll('.quiz-option');
+            opts.forEach(o => o.disabled = true);
+
+            const correcta = q.correcta;
+            if (opcionSeleccionada === correcta) {
+                btn.classList.add('correct');
+                quizAciertos++;
+                fb.innerHTML = '<span style="color:#4caf50;font-weight:bold;">✅ ¡Correcto!</span> ' + q.explicacion;
+                fb.style.background = '#e8f5e9';
+            } else {
+                btn.classList.add('incorrect');
+                opts[correcta].classList.add('correct');
+                fb.innerHTML = '<span style="color:#f44336;font-weight:bold;">❌ Incorrecto</span> ' + q.explicacion;
+                fb.style.background = '#ffebee';
+            }
+            fb.style.display = 'block';
+            quizRespondidas++;
+
+            setTimeout(() => {
+                quizIndex++;
+                mostrarPregunta();
+            }, 2000);
+        }
+
+        // ============================================================
+        //  INICIALIZACIÓN
+        // ============================================================
+        document.addEventListener('DOMContentLoaded', function() {
+            fcRenderCard();
+            cargarQuiz();
+            // Mostrar primera subpestaña de herramientas
+            document.querySelector('#herramientas-tabs .tab.active')?.click();
+        });
+
+        console.log('=== IMÁGENES PNG REQUERIDAS PARA LA CLASE 11 ===');
+        console.log('1. logo-EQ.png                      → Logo de EQ (mismo que en clase anterior)');
+        console.log('2. ph-salud.png                    → Infografía de pH en el cuerpo (escala con ejemplos: sangre, jugo gástrico, saliva, etc.)');
+        console.log('3. pares-conjugados.png            → Esquema de pares conjugados ácido-base');
+        console.log('4. escala-ph.png                   → Escala de pH con ejemplos de sustancias comunes');
+        console.log('5. ph-sangre.png                   → Representación de pH sanguíneo (tubo de ensayo con indicador)');
+        console.log('6. buffer-bicarbonato.png          → Diagrama del sistema buffer bicarbonato en sangre');
+        console.log('7. medicamentos-ph.png             → Ilustración de absorción de fármacos según pH');
+        console.log('Coloca estos archivos en la misma carpeta que este HTML.');
+    </script>
+</body>
+</html>
